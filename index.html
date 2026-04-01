@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BusLatam – Split Streaming, Save More</title>
+<meta name="description" content="Share Netflix, Disney+, Spotify and more with BusLatam. Save up to 80% on your favorite streaming subscriptions across Latin America."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:      #09090e;
+  --bg2:     #0f0f16;
+  --bg3:     #14141d;
+  --card:    #111119;
+  --accent:  #c8ff47;
+  --accent2: #ff5f3d;
+  --text:    #efefef;
+  --muted:   #7a7a8a;
+  --border:  rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --radius:  14px;
+  --radius-sm: 8px;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:var(--bg); }
+::-webkit-scrollbar-thumb { background:rgba(255,255,255,0.12); border-radius:3px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:200;
+  height: 60px;
+  display: flex; align-items:center; justify-content:space-between;
+  padding: 0 6%;
+  background: rgba(9,9,14,0.82);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family:'Syne',sans-serif; font-weight:800; font-size:1.35rem;
+  letter-spacing:-0.04em; text-decoration:none; color:var(--text);
+  display:flex; align-items:center; gap:.4rem;
+}
+.nav-logo span { color:var(--accent); }
+.nav-logo-icon {
+  width:28px; height:28px; background:var(--accent); border-radius:6px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:.9rem; font-weight:900; color:#09090e;
+}
+.nav-links {
+  display:flex; gap:2.2rem; list-style:none;
+}
+.nav-links a {
+  color:var(--muted); text-decoration:none; font-size:.88rem;
+  transition:color .18s;
+}
+.nav-links a:hover { color:var(--text); }
+.nav-right { display:flex; align-items:center; gap:.8rem; }
+.btn-ghost {
+  border:1px solid var(--border2); color:var(--text);
+  background:transparent; padding:.38rem 1rem; border-radius:var(--radius-sm);
+  font-family:'DM Sans',sans-serif; font-size:.85rem; font-weight:500;
+  cursor:pointer; text-decoration:none; transition:background .18s, border-color .18s;
+}
+.btn-ghost:hover { background:rgba(255,255,255,0.06); border-color:var(--border2); }
+.btn-accent {
+  background:var(--accent); color:#09090e;
+  border:none; padding:.42rem 1.1rem; border-radius:var(--radius-sm);
+  font-family:'DM Sans',sans-serif; font-size:.85rem; font-weight:600;
+  cursor:pointer; text-decoration:none; transition:opacity .18s, transform .12s;
+  display:inline-flex; align-items:center; gap:.35rem;
+}
+.btn-accent:hover { opacity:.88; transform:translateY(-1px); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center;
+  padding: 120px 6% 80px;
+  position:relative; overflow:hidden;
+}
+.hero-glow {
+  position:absolute; top:-180px; left:50%; transform:translateX(-50%);
+  width:800px; height:800px;
+  background:radial-gradient(circle, rgba(200,255,71,0.055) 0%, transparent 65%);
+  pointer-events:none;
+}
+.hero-glow2 {
+  position:absolute; bottom:-100px; right:-100px;
+  width:500px; height:500px;
+  background:radial-gradient(circle, rgba(255,95,61,0.04) 0%, transparent 65%);
+  pointer-events:none;
+}
+.hero-pill {
+  display:inline-flex; align-items:center; gap:.5rem;
+  background:rgba(200,255,71,0.09); border:1px solid rgba(200,255,71,0.2);
+  color:var(--accent); border-radius:100px;
+  padding:.28rem 1rem; font-size:.78rem; font-weight:600; letter-spacing:.02em;
+  margin-bottom:1.6rem;
+  animation: fadeUp .55s ease both;
+}
+.hero-pill::before { content:'🚌'; font-size:.85rem; }
+h1 {
+  font-family:'Syne',sans-serif;
+  font-size: clamp(2.6rem, 7.5vw, 5.8rem);
+  font-weight:800; line-height:1.03; letter-spacing:-.04em;
+  margin-bottom:1.4rem;
+  animation: fadeUp .55s .08s ease both;
+}
+h1 em { color:var(--accent); font-style:normal; }
+h1 .line2 { color:var(--muted); }
+.hero-desc {
+  font-size:1.1rem; color:var(--muted); font-weight:300;
+  max-width:500px; margin:0 auto 2.6rem;
+  animation: fadeUp .55s .16s ease both;
+}
+.hero-actions {
+  display:flex; gap:1rem; flex-wrap:wrap; justify-content:center;
+  animation: fadeUp .55s .24s ease both;
+}
+.btn-lg {
+  padding:.85rem 2.2rem; font-size:1rem; font-weight:600; border-radius:10px;
+  text-decoration:none; display:inline-flex; align-items:center; gap:.5rem;
+  transition: opacity .18s, transform .12s;
+}
+.btn-lg-accent { background:var(--accent); color:#09090e; border:none; cursor:pointer; }
+.btn-lg-accent:hover { opacity:.88; transform:translateY(-2px); }
+.btn-lg-outline {
+  background:transparent; color:var(--text);
+  border:1px solid var(--border2); cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+}
+.btn-lg-outline:hover { background:rgba(255,255,255,0.05); }
+
+.hero-metrics {
+  display:flex; gap:3.5rem; margin-top:4.5rem; flex-wrap:wrap; justify-content:center;
+  animation: fadeUp .55s .32s ease both;
+}
+.metric { text-align:center; }
+.metric-val {
+  font-family:'Syne',sans-serif; font-size:2.1rem; font-weight:800;
+  color:var(--accent); display:block; line-height:1;
+}
+.metric-label { font-size:.8rem; color:var(--muted); margin-top:.3rem; }
+
+/* ── SECTION BASE ── */
+section { padding:90px 6%; }
+.section-eyebrow {
+  font-size:.75rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:.7rem;
+}
+.section-title {
+  font-family:'Syne',sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight:800; letter-spacing:-.04em; margin-bottom:.6rem;
+}
+.section-sub { color:var(--muted); max-width:460px; font-size:.95rem; margin-bottom:3rem; }
+
+/* ── PLATFORMS ── */
+.platforms { background:var(--bg); }
+.platforms-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  gap:1rem;
+}
+.pcard {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.4rem;
+  transition:transform .2s, border-color .2s, box-shadow .2s;
+  position:relative; overflow:hidden;
+}
+.pcard::before {
+  content:''; position:absolute; inset:0; border-radius:var(--radius);
+  background:linear-gradient(145deg,rgba(255,255,255,0.025),transparent 60%);
+  pointer-events:none;
+}
+.pcard:hover {
+  transform:translateY(-4px);
+  border-color:rgba(255,255,255,0.14);
+  box-shadow:0 24px 48px rgba(0,0,0,.45);
+}
+.pcard.hot { border-color:rgba(200,255,71,.22); }
+.pcard-top {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:1rem;
+}
+.plabel {
+  font-size:.7rem; font-weight:700; letter-spacing:.05em; padding:.2rem .7rem;
+  border-radius:100px;
+}
+.plabel-hot { background:rgba(200,255,71,.12); color:var(--accent); border:1px solid rgba(200,255,71,.22); }
+.plabel-new { background:rgba(255,95,61,.12); color:var(--accent2); border:1px solid rgba(255,95,61,.22); }
+.plogo {
+  width:50px; height:50px; border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Syne',sans-serif; font-size:1.1rem; font-weight:900; color:#fff;
+}
+.p-netflix   { background:#e50914; }
+.p-disney    { background:#113ccf; }
+.p-spotify   { background:#1db954; }
+.p-prime     { background:#00a8e0; }
+.p-max       { background:#002be7; }
+.p-paramount { background:#0064ff; }
+
+.pname { font-family:'Syne',sans-serif; font-weight:700; font-size:1.05rem; margin-bottom:.25rem; }
+.pdesc { font-size:.8rem; color:var(--muted); margin-bottom:1.1rem; line-height:1.5; }
+.ppricing {
+  display:flex; align-items:flex-end; justify-content:space-between;
+  margin-bottom:1rem;
+}
+.pprice {
+  font-family:'Syne',sans-serif; font-size:1.75rem; font-weight:800;
+  color:var(--accent); line-height:1;
+}
+.pprice sub { font-size:.8rem; font-weight:400; color:var(--muted); vertical-align:baseline; }
+.pprice-orig { text-align:right; }
+.pprice-orig-val { font-size:.78rem; color:rgba(255,255,255,.22); text-decoration:line-through; }
+.pprice-save { font-size:.72rem; color:var(--accent); display:block; }
+.pcard-btn {
+  display:block; width:100%; text-align:center;
+  padding:.6rem; border-radius:var(--radius-sm);
+  font-size:.86rem; font-weight:500; text-decoration:none; cursor:pointer;
+  transition:background .18s, border-color .18s, color .18s;
+  border:1px solid var(--border2); color:var(--text); background:transparent;
+}
+.pcard-btn:hover { background:rgba(255,255,255,.07); }
+.pcard-btn.accent-btn {
+  background:var(--accent); color:#09090e; border-color:var(--accent);
+}
+.pcard-btn.accent-btn:hover { opacity:.88; }
+
+/* ── HOW IT WORKS ── */
+.how { background:var(--bg2); }
+.steps-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:2.5rem;
+  margin-top:3rem;
+}
+.step { position:relative; }
+.step-n {
+  font-family:'Syne',sans-serif; font-size:3.2rem; font-weight:800;
+  color:rgba(200,255,71,.1); line-height:1; margin-bottom:.6rem;
+}
+.step-icon {
+  width:40px; height:40px; border-radius:10px;
+  background:rgba(200,255,71,.1); border:1px solid rgba(200,255,71,.2);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1rem; margin-bottom:.8rem;
+}
+.step-title { font-family:'Syne',sans-serif; font-weight:700; font-size:1rem; margin-bottom:.4rem; }
+.step-desc { font-size:.85rem; color:var(--muted); line-height:1.65; }
+
+/* ── SAVINGS CALCULATOR ── */
+.calc { background:var(--bg); }
+.calc-wrap {
+  max-width:720px; margin:0 auto;
+  background:var(--bg3); border:1px solid var(--border);
+  border-radius:20px; padding:2.5rem;
+}
+.calc-heading {
+  font-family:'Syne',sans-serif; font-size:1.3rem; font-weight:700;
+  text-align:center; margin-bottom:.4rem;
+}
+.calc-sub { text-align:center; color:var(--muted); font-size:.86rem; margin-bottom:1.8rem; }
+.calc-options {
+  display:grid; grid-template-columns:1fr 1fr; gap:.7rem; margin-bottom:1.6rem;
+}
+.calc-opt {
+  display:flex; align-items:center; gap:.75rem;
+  background:var(--card); border:1px solid var(--border);
+  border-radius:10px; padding:.9rem 1rem; cursor:pointer;
+  transition:border-color .18s, background .18s;
+}
+.calc-opt:has(input:checked) {
+  border-color:rgba(200,255,71,.35);
+  background:rgba(200,255,71,.04);
+}
+.calc-opt input[type=checkbox] {
+  accent-color:var(--accent); width:15px; height:15px; cursor:pointer; flex-shrink:0;
+}
+.calc-opt-info { flex:1; }
+.calc-opt-name { font-size:.9rem; font-weight:500; }
+.calc-opt-price { font-size:.76rem; color:var(--muted); }
+.calc-result {
+  border:1px solid rgba(200,255,71,.2);
+  background:rgba(200,255,71,.06);
+  border-radius:12px; padding:1.4rem;
+  display:flex; justify-content:space-around; flex-wrap:wrap; gap:1rem;
+}
+.calc-result-item { text-align:center; }
+.calc-result-label { font-size:.75rem; color:var(--muted); margin-bottom:.3rem; }
+.calc-result-val {
+  font-family:'Syne',sans-serif; font-size:1.8rem; font-weight:800; color:var(--accent);
+}
+.calc-result-val.savings { color:#4ade80; }
+.calc-divider {
+  width:1px; background:rgba(255,255,255,.08); align-self:stretch;
+}
+
+/* ── TRUST ── */
+.trust { background:var(--bg2); }
+.trust-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:1rem; margin-top:3rem;
+}
+.trust-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:var(--radius); padding:1.4rem;
+}
+.trust-icon {
+  width:38px; height:38px; border-radius:9px;
+  background:rgba(200,255,71,.1); border:1px solid rgba(200,255,71,.15);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.1rem; margin-bottom:.9rem;
+}
+.trust-title { font-family:'Syne',sans-serif; font-weight:700; font-size:.95rem; margin-bottom:.35rem; }
+.trust-desc { font-size:.82rem; color:var(--muted); line-height:1.6; }
+
+/* ── FAQ ── */
+.faq { background:var(--bg); }
+.faq-list { max-width:680px; margin-top:2.5rem; }
+.faq-item { border-bottom:1px solid var(--border); }
+.faq-q {
+  width:100%; text-align:left; background:none; border:none; color:var(--text);
+  font-family:'DM Sans',sans-serif; font-size:.92rem; font-weight:500;
+  padding:1.1rem 0; cursor:pointer;
+  display:flex; justify-content:space-between; align-items:center; gap:1rem;
+}
+.faq-q-icon {
+  width:22px; height:22px; border-radius:50%;
+  border:1px solid var(--border2);
+  display:flex; align-items:center; justify-content:center;
+  font-size:.9rem; color:var(--accent); flex-shrink:0; transition:transform .2s;
+}
+.faq-item.open .faq-q-icon { transform:rotate(45deg); }
+.faq-a {
+  font-size:.85rem; color:var(--muted); line-height:1.7;
+  max-height:0; overflow:hidden; transition:max-height .3s ease, padding .3s;
+}
+.faq-item.open .faq-a { max-height:200px; padding-bottom:1.1rem; }
+
+/* ── CTA ── */
+.cta-section {
+  padding:100px 6%; text-align:center;
+  background:radial-gradient(ellipse 60% 40% at 50% 0%, rgba(200,255,71,.055) 0%, transparent 100%);
+  position:relative;
+}
+.cta-section h2 {
+  font-family:'Syne',sans-serif;
+  font-size: clamp(2rem, 5.5vw, 3.8rem);
+  font-weight:800; letter-spacing:-.04em; margin-bottom:1rem;
+}
+.cta-section p { color:var(--muted); font-size:1rem; margin-bottom:2.2rem; max-width:440px; margin-left:auto; margin-right:auto; }
+.wa-btn {
+  display:inline-flex; align-items:center; gap:.65rem;
+  background:#25d366; color:#fff;
+  padding:.9rem 2.4rem; border-radius:10px;
+  font-weight:600; font-size:1rem; text-decoration:none;
+  transition:transform .15s, opacity .15s; border:none; cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+}
+.wa-btn:hover { transform:translateY(-2px); opacity:.9; }
+.wa-icon { font-size:1.25rem; }
+.cta-note { font-size:.78rem; color:var(--muted); margin-top:1rem; }
+
+/* ── FOOTER ── */
+footer {
+  background:var(--bg2); border-top:1px solid var(--border);
+  padding:2.5rem 6%;
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;
+}
+.footer-logo {
+  font-family:'Syne',sans-serif; font-weight:800; font-size:1.1rem;
+  color:var(--text); text-decoration:none; letter-spacing:-.03em;
+}
+.footer-logo span { color:var(--accent); }
+.footer-links { display:flex; gap:1.6rem; list-style:none; flex-wrap:wrap; }
+.footer-links a { font-size:.82rem; color:var(--muted); text-decoration:none; }
+.footer-links a:hover { color:var(--text); }
+.footer-copy { font-size:.78rem; color:var(--muted); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.reveal {
+  opacity:0; transform:translateY(22px);
+  transition: opacity .55s ease, transform .55s ease;
+}
+.reveal.visible { opacity:1; transform:none; }
+
+/* ── MOBILE ── */
+@media (max-width:700px) {
+  .nav-links { display:none; }
+  .calc-options { grid-template-columns:1fr; }
+  .hero-metrics { gap:2rem; }
+  .calc-divider { display:none; }
+  h1 { letter-spacing:-.02em; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">B</div>
+    Bus<span>Latam</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#platforms">Plans</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="https://wa.me/10000" class="btn-ghost" target="_blank">Contact</a>
+    <a href="#platforms" class="btn-accent">Get started →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-pill">Now serving Latin America</div>
+  <h1>
+    Stream everything.<br>
+    <em>Pay almost nothing.</em>
+  </h1>
+  <p class="hero-desc">
+    Split Netflix, Disney+, Spotify and more with BusLatam.
+    One seat, one price — instant access, no credit card tricks.
+  </p>
+  <div class="hero-actions">
+    <a href="#platforms" class="btn-lg btn-lg-accent">Browse plans →</a>
+    <a href="https://wa.me/10000" class="btn-lg btn-lg-outline" target="_blank">
+      💬 Chat on WhatsApp
+    </a>
+  </div>
+  <div class="hero-metrics">
+    <div class="metric">
+      <span class="metric-val">80%</span>
+      <div class="metric-label">Average savings</div>
+    </div>
+    <div class="metric">
+      <span class="metric-val">6</span>
+      <div class="metric-label">Platforms available</div>
+    </div>
+    <div class="metric">
+      <span class="metric-val">24h</span>
+      <div class="metric-label">Support response</div>
+    </div>
+    <div class="metric">
+      <span class="metric-val">$0</span>
+      <div class="metric-label">Setup fee</div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section class="platforms" id="platforms">
+  <p class="section-eyebrow">Our catalog</p>
+  <h2 class="section-title">Pick your plan</h2>
+  <p class="section-sub">One shared slot per platform. Independent profile, your own watch history.</p>
+
+  <div class="platforms-grid">
+
+    <!-- Netflix -->
+    <div class="pcard hot reveal">
+      <div class="pcard-top">
+        <div class="plogo p-netflix">N</div>
+        <span class="plabel plabel-hot">Most popular</span>
+      </div>
+      <div class="pname">Netflix</div>
+      <div class="pdesc">4K Ultra HD · 4 screens · Independent profile · Global catalog</div>
+      <div class="ppricing">
+        <div class="pprice">$3.99<sub>/mo</sub></div>
+        <div class="pprice-orig">
+          <div class="pprice-orig-val">$22.99/mo</div>
+          <span class="pprice-save">Save 83%</span>
+        </div>
+      </div>
+      <a href="https://wa.me/10000?text=Hi!%20I%20want%20to%20join%20Netflix%20split" target="_blank" class="pcard-btn accent-btn">Join now →</a>
+    </div>
+
+    <!-- Disney+ -->
+    <div class="pcard reveal">
+      <div class="pcard-top">
+        <div class="plogo p-disney">D+</div>
+        <span class="plabel plabel-hot">Popular</span>
+      </div>
+      <div class="pname">Disney+</div>
+      <div class="pdesc">Marvel · Star Wars · Pixar · 4K streaming · 4 simultaneous screens</div>
+      <div class="ppricing">
+        <div class="pprice">$2.99<sub>/mo</sub></div>
+        <div class="pprice-orig">
+          <div class="pprice-orig-val">$13.99/mo</div>
+          <span class="pprice-save">Save 79%</span>
+        </div>
+      </div>
+      <a href="https://wa.me/10000?text=Hi!%20I%20want%20to%20join%20Disney%2B%20split" target="_blank" class="pcard-btn">Join now →</a>
+    </div>
+
+    <!-- Spotify -->
+    <div class="pcard reveal">
+      <div class="pcard-top">
+        <div class="plogo p-spotify">♪</div>
+        <span class="plabel plabel-new">Best value</span>
+      </div>
+      <div class="pname">Spotify</div>
+      <div class="pdesc">Premium family plan · No ads · Downloads · 6 independent accounts</div>
+      <div class="ppricing">
+        <div class="pprice">$2.49<sub>/mo</sub></div>
+        <div class="pprice-orig">
+          <div class="pprice-orig-val">$16.99/mo</div>
+          <span class="pprice-save">Save 85%</span>
+        </div>
+      </div>
+      <a href="https://wa.me/10000?text=Hi!%20I%20want%20to%20join%20Spotify%20split" target="_blank" class="pcard-btn">Join now →</a>
+    </div>
+
+    <!-- Prime Video -->
+    <div class="pcard reveal">
+      <div class="pcard-top">
+        <div class="plogo p-prime">P</div>
+        <span class="plabel plabel-hot">Popular</span>
+      </div>
+      <div class="pname">Prime Video</div>
+      <div class="pdesc">Amazon Originals · 4K HDR · Huge movie library · US region</div>
+      <div class="ppricing">
+        <div class="pprice">$2.49<sub>/mo</sub></div>
+        <div class="pprice-orig">
+          <div class="pprice-orig-val">$8.99/mo</div>
+          <span class="pprice-save">Save 72%</span>
+        </div>
+      </div>
+      <a href="https://wa.me/10000?text=Hi!%20I%20want%20to%20join%20Prime%20Video%20split" target="_blank" class="pcard-btn">Join now →</a>
+    </div>
+
+    <!-- Max -->
+    <div class="pcard reveal">
+      <div class="pcard-top">
+        <div class="plogo p-max">max</div>
+        <span class="plabel plabel-new">New</span>
+      </div>
+      <div class="pname">Max (HBO)</div>
+      <div class="pdesc">Game of Thrones · The Last of Us · 4K · Chinese subtitles supported</div>
+      <div class="ppricing">
+        <div class="pprice">$3.49<sub>/mo</sub></div>
+        <div class="pprice-orig">
+          <div class="pprice-orig-val">$18.49/mo</div>
+          <span class="pprice-save">Save 81%</span>
+        </div>
+      </div>
+      <a href="https://wa.me/10000?text=Hi!%20I%20want%20to%20join%20Max%20split" target="_blank" class="pcard-btn">Join now →</a>
+    </div>
+
+    <!-- Paramount+ -->
+    <div class="pcard reveal">
+      <div class="pcard-top">
+        <div class="plogo p-paramount">P+</div>
+        <span></span>
+      </div>
+      <div class="pname">Paramount+</div>
+      <div class="pdesc">Top Gun · Mission Impossible · Live sports · CBS network</div>
+      <div class="ppricing">
+        <div class="pprice">$1.99<sub>/mo</sub></div>
+        <div class="pprice-orig">
+          <div class="pprice-orig-val">$7.99/mo</div>
+          <span class="pprice-save">Save 75%</span>
+        </div>
+      </div>
+      <a href="https://wa.me/10000?text=Hi!%20I%20want%20to%20join%20Paramount%2B%20split" target="_blank" class="pcard-btn">Join now →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <p class="section-eyebrow">Process</p>
+  <h2 class="section-title">How it works</h2>
+  <p class="section-sub">From payment to streaming in under 10 minutes.</p>
+
+  <div class="steps-grid">
+    <div class="step reveal">
+      <div class="step-n">01</div>
+      <div class="step-icon">📋</div>
+      <div class="step-title">Pick your plan</div>
+      <div class="step-desc">Choose the streaming service you want. No bundles forced on you — pick exactly what you need.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-n">02</div>
+      <div class="step-icon">💬</div>
+      <div class="step-title">Contact via WhatsApp</div>
+      <div class="step-desc">Tap any "Join now" button and we'll respond within minutes. Available in English and Spanish.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-n">03</div>
+      <div class="step-icon">💳</div>
+      <div class="step-title">Pay securely</div>
+      <div class="step-desc">We accept credit cards, debit cards, PayPal and Mercado Pago. No hidden fees, cancel anytime.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-n">04</div>
+      <div class="step-icon">🎬</div>
+      <div class="step-title">Start streaming</div>
+      <div class="step-desc">Receive your account credentials instantly. Your own profile, your own watch history — fully private.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SAVINGS CALCULATOR -->
+<section class="calc" id="calc">
+  <div class="calc-wrap reveal">
+    <div class="calc-heading">How much will you save?</div>
+    <div class="calc-sub">Select the services you want and see your monthly savings instantly.</div>
+    <div class="calc-options" id="calc-options">
+      <label class="calc-opt">
+        <input type="checkbox" value="netflix" data-full="22.99" data-split="3.99" checked/>
+        <div class="calc-opt-info">
+          <div class="calc-opt-name">Netflix</div>
+          <div class="calc-opt-price">Split: $3.99 · Full: $22.99/mo</div>
+        </div>
+      </label>
+      <label class="calc-opt">
+        <input type="checkbox" value="disney" data-full="13.99" data-split="2.99" checked/>
+        <div class="calc-opt-info">
+          <div class="calc-opt-name">Disney+</div>
+          <div class="calc-opt-price">Split: $2.99 · Full: $13.99/mo</div>
+        </div>
+      </label>
+      <label class="calc-opt">
+        <input type="checkbox" value="spotify" data-full="16.99" data-split="2.49"/>
+        <div class="calc-opt-info">
+          <div class="calc-opt-name">Spotify</div>
+          <div class="calc-opt-price">Split: $2.49 · Full: $16.99/mo</div>
+        </div>
+      </label>
+      <label class="calc-opt">
+        <input type="checkbox" value="prime" data-full="8.99" data-split="2.49"/>
+        <div class="calc-opt-info">
+          <div class="calc-opt-name">Prime Video</div>
+          <div class="calc-opt-price">Split: $2.49 · Full: $8.99/mo</div>
+        </div>
+      </label>
+      <label class="calc-opt">
+        <input type="checkbox" value="max" data-full="18.49" data-split="3.49"/>
+        <div class="calc-opt-info">
+          <div class="calc-opt-name">Max (HBO)</div>
+          <div class="calc-opt-price">Split: $3.49 · Full: $18.49/mo</div>
+        </div>
+      </label>
+      <label class="calc-opt">
+        <input type="checkbox" value="paramount" data-full="7.99" data-split="1.99"/>
+        <div class="calc-opt-info">
+          <div class="calc-opt-name">Paramount+</div>
+          <div class="calc-opt-price">Split: $1.99 · Full: $7.99/mo</div>
+        </div>
+      </label>
+    </div>
+    <div class="calc-result">
+      <div class="calc-result-item">
+        <div class="calc-result-label">Full price / mo</div>
+        <div class="calc-result-val" id="res-full">$36.98</div>
+      </div>
+      <div class="calc-divider"></div>
+      <div class="calc-result-item">
+        <div class="calc-result-label">BusLatam price / mo</div>
+        <div class="calc-result-val" id="res-split">$6.98</div>
+      </div>
+      <div class="calc-divider"></div>
+      <div class="calc-result-item">
+        <div class="calc-result-label">You save / mo</div>
+        <div class="calc-result-val savings" id="res-save">$30.00</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust">
+  <p class="section-eyebrow">Why BusLatam</p>
+  <h2 class="section-title">Built for Latin America</h2>
+  <p class="section-sub">Every detail designed for the region — payments, language, support.</p>
+
+  <div class="trust-grid">
+    <div class="trust-card reveal">
+      <div class="trust-icon">🔒</div>
+      <div class="trust-title">Private profiles</div>
+      <div class="trust-desc">Your watch history, preferences and PIN are completely separate. No one else sees what you watch.</div>
+    </div>
+    <div class="trust-card reveal">
+      <div class="trust-icon">💳</div>
+      <div class="trust-title">Local payments</div>
+      <div class="trust-desc">Pay with Mercado Pago, credit card, debit card or PayPal. No US card required, ever.</div>
+    </div>
+    <div class="trust-card reveal">
+      <div class="trust-icon">💬</div>
+      <div class="trust-title">WhatsApp support</div>
+      <div class="trust-desc">Reach us on WhatsApp in English or Spanish. Real humans, fast replies — no ticket queues.</div>
+    </div>
+    <div class="trust-card reveal">
+      <div class="trust-icon">♻️</div>
+      <div class="trust-title">Easy renewal</div>
+      <div class="trust-desc">We remind you 3 days before expiry. One-click renewal, same slot, same price — no surprises.</div>
+    </div>
+    <div class="trust-card reveal">
+      <div class="trust-icon">⚡</div>
+      <div class="trust-title">Instant delivery</div>
+      <div class="trust-desc">Credentials sent within minutes of payment confirmation. No waiting, no manual processing.</div>
+    </div>
+    <div class="trust-card reveal">
+      <div class="trust-icon">🛡️</div>
+      <div class="trust-title">Guaranteed slots</div>
+      <div class="trust-desc">If your slot ever goes down we replace it or refund you — no questions asked.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <p class="section-eyebrow">Questions</p>
+  <h2 class="section-title">FAQ</h2>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Is this legal?
+        <span class="faq-q-icon">+</span>
+      </button>
+      <div class="faq-a">
+        We use official Family and Premium plans that allow multi-user sharing. Netflix, Spotify, and Disney+ all offer official plans designed for groups. BusLatam simply coordinates the group and manages payments — the same concept as Together Price in Europe.
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Can other users see my activity?
+        <span class="faq-q-icon">+</span>
+      </button>
+      <div class="faq-a">
+        No. Every member gets their own independent profile with a separate PIN. Your watch history, recommendations, playlists and downloads are completely private and invisible to others.
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        How do I pay?
+        <span class="faq-q-icon">+</span>
+      </button>
+      <div class="faq-a">
+        We accept Mercado Pago (Brazil, Argentina, Mexico), credit/debit cards (Visa, Mastercard), and PayPal. All payments are processed securely — we never store your card details.
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        What happens when my slot expires?
+        <span class="faq-q-icon">+</span>
+      </button>
+      <div class="faq-a">
+        We'll message you on WhatsApp 3 days before expiry. Simply pay to renew and your slot stays active without interruption. If you choose not to renew, your access ends cleanly with no charge.
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Which countries do you serve?
+        <span class="faq-q-icon">+</span>
+      </button>
+      <div class="faq-a">
+        We serve all of Latin America — Brazil, Mexico, Argentina, Colombia, Chile, Peru, Venezuela, and more. Streaming services are available on all major devices: smart TVs, phones, tablets, and computers.
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Can I cancel at any time?
+        <span class="faq-q-icon">+</span>
+      </button>
+      <div class="faq-a">
+        Yes. All plans are monthly with no long-term commitment. Simply don't renew and your slot expires at the end of your paid period. No cancellation fees, no difficult processes.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Ready to save?<br><em style="color:var(--accent)">Start today.</em></h2>
+  <p>Message us on WhatsApp and get your first streaming slot in under 10 minutes.</p>
+  <a href="https://wa.me/10000?text=Hi!%20I%20want%20to%20join%20BusLatam%20streaming%20split" class="wa-btn" target="_blank">
+    <span class="wa-icon">💬</span>
+    Chat on WhatsApp
+  </a>
+  <div class="cta-note">Average response time: under 30 minutes · English &amp; Spanish</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">Bus<span>Latam</span></a>
+  <ul class="footer-links">
+    <li><a href="#platforms">Plans</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="https://wa.me/10000" target="_blank">Contact</a></li>
+  </ul>
+  <div class="footer-copy">© 2025 BusLatam · All rights reserved</div>
+</footer>
+
+<script>
+// ── FAQ toggle
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ── Savings calculator
+function calcSavings() {
+  let full = 0, split = 0;
+  document.querySelectorAll('#calc-options input[type=checkbox]').forEach(cb => {
+    if (cb.checked) {
+      full  += parseFloat(cb.dataset.full);
+      split += parseFloat(cb.dataset.split);
+    }
+  });
+  document.getElementById('res-full').textContent  = '$' + full.toFixed(2);
+  document.getElementById('res-split').textContent = '$' + split.toFixed(2);
+  document.getElementById('res-save').textContent  = '$' + (full - split).toFixed(2);
+}
+document.querySelectorAll('#calc-options input').forEach(cb => {
+  cb.addEventListener('change', calcSavings);
+});
+calcSavings();
+
+// ── Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── Stagger reveal delays
+document.querySelectorAll('.platforms-grid .pcard').forEach((el, i) => {
+  el.style.transitionDelay = (i * 0.07) + 's';
+});
+document.querySelectorAll('.steps-grid .step').forEach((el, i) => {
+  el.style.transitionDelay = (i * 0.08) + 's';
+});
+document.querySelectorAll('.trust-grid .trust-card').forEach((el, i) => {
+  el.style.transitionDelay = (i * 0.06) + 's';
+});
+</script>
+</body>
+</html>
